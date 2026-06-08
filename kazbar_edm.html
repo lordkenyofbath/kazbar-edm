@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kazbar — The Hard Way. Since 2001.</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background-color: #f5f0e8;
+    font-family: 'Open Sans', sans-serif;
+    color: #2c1a0e;
+  }
+
+  .email-wrapper {
+    max-width: 620px;
+    margin: 0 auto;
+    background-color: #faf7f2;
+  }
+
+  /* Header */
+  .header {
+    background-color: #7A1600;
+    padding: 28px 40px;
+    text-align: center;
+    border-bottom: 4px solid #5a1000;
+  }
+
+  .header-tile-strip {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    margin-bottom: 16px;
+  }
+
+  .tile {
+    width: 18px;
+    height: 18px;
+    opacity: 0.6;
+  }
+
+  .brand-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    font-weight: 600;
+    color: #faf7f2;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+  }
+
+  .brand-tagline {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 300;
+    color: #e8c8a0;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-top: 6px;
+  }
+
+  /* Tile divider */
+  .tile-strip {
+    height: 12px;
+    background: repeating-linear-gradient(
+      90deg,
+      #7A1600 0px, #7A1600 12px,
+      #B32317 12px, #B32317 24px,
+      #0F2D4C 24px, #0F2D4C 36px,
+      #7FDDBE 36px, #7FDDBE 48px,
+      #F58025 48px, #F58025 60px,
+      #7C6A55 60px, #7C6A55 72px
+    );
+    opacity: 0.85;
+  }
+
+  /* Hero image placeholder */
+  .hero {
+    position: relative;
+    width: 100%;
+    height: 380px;
+    background-color: #1a0a00;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(26,10,0,0.1) 0%,
+      rgba(26,10,0,0.65) 100%
+    );
+  }
+
+  .hero-text {
+    position: absolute;
+    bottom: 36px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    padding: 0 40px;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: #F58025;
+    margin-bottom: 12px;
+  }
+
+  .hero-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    font-weight: 400;
+    line-height: 1.2;
+    color: #faf7f2;
+  }
+
+  .hero-headline em {
+    font-style: italic;
+    color: #e8c8a0;
+  }
+
+  /* Hero placeholder (when no image) */
+  .hero-placeholder {
+    width: 100%;
+    height: 380px;
+    background-color: #1a0a00;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 12px;
+    position: relative;
+  }
+
+  .hero-placeholder-label {
+    font-size: 12px;
+    color: #7C6A55;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  /* Body sections */
+  .section {
+    padding: 48px 52px;
+  }
+
+  .section-dark {
+    background-color: #1a0a00;
+    padding: 48px 52px;
+  }
+
+  .section-warm {
+    background-color: #f0e8d8;
+    padding: 48px 52px;
+  }
+
+  .body-copy {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.85;
+    color: #2c1a0e;
+    text-align: center;
+  }
+
+  .body-copy-light {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.85;
+    color: #d4b896;
+    text-align: center;
+  }
+
+  .pull-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1.45;
+    color: #7A1600;
+    text-align: center;
+    padding: 0 20px;
+    margin-bottom: 24px;
+  }
+
+  .pull-quote-light {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1.45;
+    color: #e8c8a0;
+    text-align: center;
+    padding: 0 20px;
+    margin-bottom: 24px;
+  }
+
+  .rule {
+    width: 48px;
+    height: 2px;
+    background-color: #7A1600;
+    margin: 0 auto 28px;
+  }
+
+  .rule-light {
+    width: 48px;
+    height: 2px;
+    background-color: #F58025;
+    margin: 0 auto 28px;
+  }
+
+  /* CTA button */
+  .cta-wrap {
+    text-align: center;
+    margin-top: 36px;
+  }
+
+  .cta-btn {
+    display: inline-block;
+    font-family: 'Open Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: #faf7f2;
+    background-color: #7A1600;
+    padding: 16px 40px;
+    border: 2px solid #7A1600;
+  }
+
+  .cta-btn:hover {
+    background-color: #5a1000;
+  }
+
+  .cta-btn-outline {
+    display: inline-block;
+    font-family: 'Open Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: #e8c8a0;
+    background-color: transparent;
+    padding: 16px 40px;
+    border: 1px solid #e8c8a0;
+  }
+
+  /* Menu features */
+  .feature-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background-color: #d4c4b0;
+    margin: 0 -52px;
+  }
+
+  .feature-cell {
+    background-color: #faf7f2;
+    padding: 32px 36px;
+    text-align: center;
+  }
+
+  .feature-label {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #B32317;
+    margin-bottom: 8px;
+  }
+
+  .feature-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: #1a0a00;
+    margin-bottom: 8px;
+  }
+
+  .feature-desc {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 300;
+    line-height: 1.7;
+    color: #5a3e28;
+  }
+
+  /* Stat strip */
+  .stat-strip {
+    display: flex;
+    background-color: #7A1600;
+  }
+
+  .stat-item {
+    flex: 1;
+    padding: 28px 20px;
+    text-align: center;
+    border-right: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .stat-item:last-child {
+    border-right: none;
+  }
+
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 600;
+    color: #faf7f2;
+    display: block;
+  }
+
+  .stat-label {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 10px;
+    font-weight: 300;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #e8c8a0;
+    display: block;
+    margin-top: 4px;
+  }
+
+  /* Footer */
+  .footer {
+    background-color: #1a0a00;
+    padding: 36px 52px;
+    text-align: center;
+  }
+
+  .footer-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 400;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: #e8c8a0;
+    margin-bottom: 6px;
+  }
+
+  .footer-address {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 300;
+    letter-spacing: 1px;
+    color: #7C6A55;
+    line-height: 1.8;
+    margin-top: 16px;
+  }
+
+  .footer-links {
+    margin-top: 16px;
+  }
+
+  .footer-links a {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #B32317;
+    text-decoration: none;
+    margin: 0 12px;
+  }
+
+  .preheader {
+    display: none;
+    font-size: 1px;
+    color: transparent;
+    line-height: 1px;
+    max-height: 0;
+    overflow: hidden;
+  }
+</style>
+</head>
+<body>
+
+<span class="preheader">25 years of doing it the hard way. The flame is still lit. Reserve your table tonight.</span>
+
+<div class="email-wrapper">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="tile-strip" style="height:3px; margin-bottom:20px; opacity:0.5;"></div>
+    <div class="brand-name">Kazbar</div>
+    <div class="brand-tagline">Singapore's first Middle Eastern restaurant &nbsp;·&nbsp; Est. 2001</div>
+    <div class="tile-strip" style="height:3px; margin-top:20px; opacity:0.5;"></div>
+  </div>
+
+  <!-- Tile strip -->
+  <div class="tile-strip"></div>
+
+  <!-- Hero -->
+  <div class="hero-placeholder" style="background-color:#1a0a00; position:relative; overflow:hidden;">
+    <!-- Decorative background pattern -->
+    <svg width="100%" height="100%" style="position:absolute;inset:0;opacity:0.06;" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="tile" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+          <rect x="0" y="0" width="20" height="20" fill="#7A1600"/>
+          <rect x="20" y="20" width="20" height="20" fill="#7A1600"/>
+          <circle cx="20" cy="20" r="8" fill="#F58025"/>
+          <circle cx="0" cy="0" r="4" fill="#0F2D4C"/>
+          <circle cx="40" cy="0" r="4" fill="#0F2D4C"/>
+          <circle cx="0" cy="40" r="4" fill="#0F2D4C"/>
+          <circle cx="40" cy="40" r="4" fill="#0F2D4C"/>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#tile)"/>
+    </svg>
+
+    <div style="position:relative;z-index:2;text-align:center;padding:60px 52px;">
+      <div style="font-family:'Open Sans',sans-serif;font-size:10px;font-weight:600;letter-spacing:5px;text-transform:uppercase;color:#F58025;margin-bottom:20px;">
+        Charcoal. Flame. Memory.
+      </div>
+      <div style="font-family:'Playfair Display',serif;font-size:46px;font-weight:400;line-height:1.2;color:#faf7f2;margin-bottom:16px;">
+        The grill hasn't<br/><em style="color:#e8c8a0;">changed.</em>
+      </div>
+      <div style="font-family:'Open Sans',sans-serif;font-size:13px;font-weight:300;letter-spacing:2px;text-transform:uppercase;color:#7C6A55;margin-top:8px;">
+        Replace with hero food or grill photography
+      </div>
+    </div>
+  </div>
+
+  <!-- Tile strip -->
+  <div class="tile-strip"></div>
+
+  <!-- Intro copy -->
+  <div class="section">
+    <div class="pull-quote">
+      "We opened the door 25 years ago.<br/>We are still cooking the same way."
+    </div>
+    <div class="rule"></div>
+    <p class="body-copy">
+      Grass-fed New Zealand lamb. Cold-pressed olive oil.<br/>
+      Hummus made in-house, from scratch, every morning.<br/>
+      Charcoal-grilled the hard way — because there is no other way.
+    </p>
+    <div class="cta-wrap">
+      <a href="https://www.kazbar.com" class="cta-btn">Reserve Your Table &nbsp;→</a>
+    </div>
+  </div>
+
+  <!-- Tile strip -->
+  <div class="tile-strip"></div>
+
+  <!-- Stat strip -->
+  <div class="stat-strip">
+    <div class="stat-item">
+      <span class="stat-number">25</span>
+      <span class="stat-label">Years</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number">1st</span>
+      <span class="stat-label">In Singapore</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number">Still</span>
+      <span class="stat-label">The standard</span>
+    </div>
+  </div>
+
+  <!-- Feature grid -->
+  <div class="section section-warm">
+    <div class="feature-grid">
+      <div class="feature-cell">
+        <div class="feature-label">From the Grill</div>
+        <div class="feature-title">Mixed Charcoal Grill</div>
+        <div class="feature-desc">Lamb, chicken, and kofta. Over charcoal. No shortcuts.</div>
+      </div>
+      <div class="feature-cell">
+        <div class="feature-label">From the Kitchen</div>
+        <div class="feature-title">Mezze to Share</div>
+        <div class="feature-desc">Hummus made this morning. Fattoush. Baba ganoush. Hands reaching in.</div>
+      </div>
+      <div class="feature-cell">
+        <div class="feature-label">From Lebanon</div>
+        <div class="feature-title">Lebanese Wines</div>
+        <div class="feature-desc">Reds that carry the same earth as the food. Slow poured. Unhurried.</div>
+      </div>
+      <div class="feature-cell">
+        <div class="feature-label">The Room</div>
+        <div class="feature-title">Our Social Living Room</div>
+        <div class="feature-desc">A table in the heart of the CBD. The city quiets when you sit down.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dark section -->
+  <div class="section-dark">
+    <div class="pull-quote-light">
+      Smoke from the grill.<br/>Pomegranate. Tahini. Mint.<br/><em>Settle in.</em>
+    </div>
+    <div class="rule-light"></div>
+    <p class="body-copy-light">
+      We nourish people. We honour the ingredients.<br/>
+      The table is yours for as long as you need it.
+    </p>
+    <div class="cta-wrap">
+      <a href="https://www.kazbar.com" class="cta-btn-outline">View the Full Menu &nbsp;→</a>
+    </div>
+  </div>
+
+  <!-- Tile strip -->
+  <div class="tile-strip"></div>
+
+  <!-- Closing copy -->
+  <div class="section" style="padding-bottom:36px;">
+    <p class="body-copy" style="font-size:13px;color:#7C6A55;font-style:italic;">
+      Singapore's first Middle Eastern restaurant.<br/>
+      Still the standard. Still made the hard way.
+    </p>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <div class="tile-strip" style="margin:0 -52px 28px; opacity:0.4;"></div>
+    <div class="footer-brand">Kazbar</div>
+    <div class="footer-links">
+      <a href="https://www.kazbar.com">Reserve</a>
+      <a href="https://www.kazbar.com">Menu</a>
+      <a href="https://www.kazbar.com">Catering</a>
+      <a href="https://www.kazbar.com">Contact</a>
+    </div>
+    <div class="footer-address">
+      25 Church St, #01-03 Capital Square 3, Singapore 049482<br/>
+      +65 6438 2975 &nbsp;·&nbsp; info@kazbar.com &nbsp;·&nbsp; www.kazbar.com
+    </div>
+    <div style="margin-top:24px;font-family:'Open Sans',sans-serif;font-size:10px;font-weight:300;letter-spacing:1px;color:#3a2010;">
+      You are receiving this because you are part of the Kazbar community.<br/>
+      <a href="#" style="color:#7C6A55;text-decoration:underline;">Unsubscribe</a>
+    </div>
+    <div class="tile-strip" style="margin:24px -52px 0; opacity:0.4;"></div>
+  </div>
+
+</div>
+</body>
+</html>
